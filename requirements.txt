@@ -1,0 +1,13 @@
+pandas>=2.2
+numpy>=1.26
+scipy>=1.13
+scikit-learn>=1.4
+PuLP>=2.8
+plotly>=5.22
+dash>=2.17
+dash-bootstrap-components>=1.6
+openpyxl>=3.1
+Faker>=25.0
+pytest>=8.0
+PyYAML>=6.0
+kaleido>=0.2.1

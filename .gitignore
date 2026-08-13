@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environment
+.venv/
+venv/
+
+# OS
+.DS_Store
+
+# Regenerable synthetic data and build outputs — run `python run_demo.py --regenerate`
+# to reproduce them deterministically (fixed random seed). The Excel workbook is kept
+# committed (outputs/excel/) since it's small and is a primary deliverable to browse
+# directly on GitHub without running any code.
+data/synthetic/
+outputs/html/
+outputs/reports/
+outputs/figures/
+
+# Jupyter / editor cruft
+.ipynb_checkpoints/
+.vscode/
+*.swp
