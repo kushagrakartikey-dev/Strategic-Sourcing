@@ -4,6 +4,10 @@
 
 > **ALL DATA IN THIS PROJECT IS SYNTHETIC.** "Bharat Auto Components Ltd" is a fictitious Tier-1 automotive component manufacturer invented for this project. No real company, supplier, buyer, contract, or transaction is represented anywhere in this repository. Data is generated deterministically by [`src/sourcing/data_generator.py`](src/sourcing/data_generator.py) from a causal macro-index → category-price → supplier-price → PO-line chain, with named macro events and deliberately planted, ground-truth-logged policy violations.
 
+**▶ [Open the live dashboard](https://kushagrakartikey-dev.github.io/supply-chain-command-center/)** — 5 tabs, 10 charts, no install required.
+
+*(This is a static export — same charts and figures as the interactive [Dash app](dashboard/sourcing/app.py), rebuilt into one client-side-only HTML page since GitHub Pages can't run a live Python server. Run the Dash app yourself with `python -m dashboard.sourcing.app` for live filtering.)*
+
 ## Headline results (this run)
 
 | Metric | Value |
@@ -43,6 +47,7 @@ supply-chain-command-center/
     contracts.py                   # Q1 benchmark, realisation modelling, Monte Carlo, execution waves
     award_optimizer.py             # PuLP MILP, cap relaxation, cost of compliance, de-risking frontier
     visuals.py, html_report.py     # shared Plotly figures, self-contained executive HTML report
+    static_dashboard.py            # static, tab-based dashboard export -> docs/index.html (GitHub Pages)
     excel_report.py                # 12-tab live-formula Excel workbook
     pipeline.py                    # orchestrates all five modules end to end
   dashboard/sourcing/app.py        # Dash app, 5 tabs

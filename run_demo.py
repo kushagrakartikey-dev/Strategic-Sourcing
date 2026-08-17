@@ -20,6 +20,7 @@ from src.shared.logging_setup import get_logger
 from src.sourcing.excel_report import build_workbook
 from src.sourcing.html_report import write_report
 from src.sourcing.pipeline import run_pipeline
+from src.sourcing.static_dashboard import write_dashboard
 
 logger = get_logger("run_demo")
 
@@ -40,6 +41,9 @@ def main() -> int:
     excel_path = build_workbook(results, PROJECT_ROOT / "outputs" / "excel" / "sourcing_intelligence.xlsx")
     logger.info("Excel workbook: %s", excel_path)
 
+    dashboard_path = write_dashboard(results, PROJECT_ROOT / "docs" / "index.html")
+    logger.info("Static dashboard (GitHub Pages source): %s", dashboard_path)
+
     summary = results["register"].summary()
     elapsed = time.time() - t0
 
@@ -52,6 +56,7 @@ def main() -> int:
     print(f"  Validation report : outputs/reports/validation_report.json")
     print(f"  HTML report       : {html_path.relative_to(PROJECT_ROOT)}")
     print(f"  Excel workbook    : {excel_path.relative_to(PROJECT_ROOT)}")
+    print(f"  Static dashboard  : {dashboard_path.relative_to(PROJECT_ROOT)}")
     print("=" * 70)
 
     if summary["n_errors"] > 0:
