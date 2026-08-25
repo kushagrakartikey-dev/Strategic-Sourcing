@@ -15,7 +15,7 @@ def fig_hhi_bar(hhi_df: pd.DataFrame, threshold: float) -> go.Figure:
                             hovertext=df["category_id"], customdata=df["n_suppliers"],
                             hovertemplate="%{y}<br>HHI=%{x:.3f}<br>suppliers=%{customdata}<extra></extra>"))
     fig.add_vline(x=threshold, line_dash="dash", line_color=COLORS["risk"], annotation_text=f"risk threshold {threshold}")
-    fig.update_layout(title="HHI by Category (supply-risk framing — high HHI = concentrated in few suppliers)",
+    fig.update_layout(title="HHI by Category (supply-risk framing: high HHI means concentrated in few suppliers)",
                        xaxis_title="HHI", yaxis_title=None, height=650)
     return apply_theme(fig)
 
@@ -68,7 +68,7 @@ def fig_leverage_scatter(negotiation_df: pd.DataFrame) -> go.Figure:
         labels={"supplier_leverage": "Supplier Leverage (1-10)", "buyer_leverage": "Buyer Leverage (1-10)"},
     )
     fig.add_shape(type="line", x0=1, y0=1, x1=10, y1=10, line=dict(color=COLORS["neutral"], dash="dot"))
-    fig.update_layout(title="Negotiation Leverage — Buyer vs Supplier (independent axes)", height=600)
+    fig.update_layout(title="Negotiation Leverage: Buyer vs Supplier (independent axes)", height=600)
     return apply_theme(fig)
 
 
@@ -80,7 +80,7 @@ def fig_monte_carlo_range(mc: dict) -> go.Figure:
         ("P90", mc["portfolio_p90_inr_cr"], COLORS["success"]),
     ]:
         fig.add_vline(x=val, line_dash="dash", line_color=color, annotation_text=f"{label}={val:.0f} Cr")
-    fig.update_layout(title="Monte Carlo Distribution — Portfolio Realised Savings (10,000 runs)",
+    fig.update_layout(title="Monte Carlo Distribution: Portfolio Realised Savings (10,000 runs)",
                        xaxis_title="Realised savings (INR Cr)", height=450)
     return apply_theme(fig)
 

@@ -186,14 +186,14 @@ def build_dashboard(results: dict) -> str:
     )
 
     return f"""<!doctype html><html><head><meta charset="utf-8">
-<title>Strategic Sourcing Intelligence Engine — Dashboard</title>
+<title>Strategic Sourcing Intelligence Engine: Dashboard</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {CSS}
 <script>{get_plotlyjs()}</script>
 </head><body>
 <header><div class="container">
   <h1>Strategic Sourcing Intelligence Engine</h1>
-  <p>{cfg['meta']['company_name']} (fictitious) — ALL DATA IS SYNTHETIC — as of {cfg['contracts']['as_of_date']}</p>
+  <p>{cfg['meta']['company_name']} (fictitious) &middot; ALL DATA IS SYNTHETIC &middot; as of {cfg['contracts']['as_of_date']}</p>
 </div></header>
 <div class="container">
   <div class="disclaimer"><b>All data on this page is synthetic</b>, generated for portfolio demonstration.
