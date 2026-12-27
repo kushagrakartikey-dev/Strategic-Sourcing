@@ -198,7 +198,7 @@ def build_dashboard(results: dict) -> str:
 <div class="container">
   <div class="disclaimer"><b>All data on this page is synthetic</b>, generated for portfolio demonstration.
     No real company, supplier, contract, or transaction is represented. See
-    <a href="https://github.com/kushagrakartikey-dev/supply-chain-command-center">the source repo</a> for methodology, tests, and assumptions.</div>
+    <a href="https://github.com/kushagrakartikey-dev/Strategic-Sourcing">the source repo</a> for methodology, tests, and assumptions.</div>
   <nav class="tabs">{nav_buttons}</nav>
   {panels}
   <footer>Strategic Sourcing Intelligence Engine &middot; synthetic data &middot; static export of dashboard/sourcing/app.py</footer>
